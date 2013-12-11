@@ -1,13 +1,11 @@
-``flask.ext.appbuilder.views``
+``flask.ext.appbuilder.baseapp``
 ========================
 
 .. automodule:: flask.ext.appbuilder.baseapp
 
-    Base View
-    ---------
-
-    .. autofunction:: expose
-
-    .. autoclass:: BaseView
+    Base App
+    --------
+    
+    .. autoclass:: BaseApp
         :members:
-
+        
