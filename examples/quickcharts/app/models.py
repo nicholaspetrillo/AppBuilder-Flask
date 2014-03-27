@@ -3,12 +3,6 @@ from sqlalchemy.orm import relationship
 from flask.ext.appbuilder.models.mixins import AuditMixin, BaseMixin, FileColumn, ImageColumn
 from flask.ext.appbuilder import Base
 
-class Country(BaseMixin, Base):
-    id = Column(Integer, primary_key=True)
-    name = Column(String(50), unique = True, nullable=False)
-
-    def __repr__(self):
-        return self.name
 
 class CountryStats(BaseMixin, Base):
     id = Column(Integer, primary_key=True)
