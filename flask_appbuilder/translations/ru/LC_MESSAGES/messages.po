@@ -278,10 +278,12 @@ msgstr "Его не очень хорошая политика, чтобы уд�
 msgid "The users email, this will also be used for OID auth"
 msgstr "Пользователи электронной почты, это также будет использоваться для OID аутентификации"
 #: flask_appbuilder/security/views.py:135
-msgid ""The user role on the application, this will associate with a list of "
+msgid ""
+"The user role on the application, this will associate with a list of "
 "permissions"
-"
+
 msgstr "Роль пользователя от приложения, это будет ассоциировать со спискомразрешения"
+
 #: flask_appbuilder/security/views.py:137
 #: flask_appbuilder/security/views.py:196
 msgid "Please rewrite the users password to confirm"
