@@ -8,9 +8,10 @@ from wtforms.validators import EqualTo
 from flask_babelpkg import lazy_gettext
 from flask_login import login_user, logout_user
 
-from flask_appbuilder.models.sqla.interface import SQLAInterface
-from flask_appbuilder.views import BaseView, ModelView, SimpleFormView, expose
-from flask_appbuilder.charts.views import DirectByChartView
+from ...models.sqla.interface import SQLAInterface
+from ...views import ModelView, SimpleFormView, expose
+from ...baseviews import BaseView
+from ...charts.views import DirectByChartView
 from ...fieldwidgets import BS3PasswordFieldWidget
 from ...actions import action
 from ..._compat import as_unicode
