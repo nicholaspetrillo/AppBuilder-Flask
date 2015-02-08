@@ -67,6 +67,7 @@ class Model2(Model):
     def field_method(self):
        return "field_method_value"                                               
 
+
 class FlaskTestCase(unittest.TestCase):
     def setUp(self):
         from flask import Flask
@@ -92,7 +93,6 @@ class FlaskTestCase(unittest.TestCase):
             list_columns = ['UID', 'C', 'CMD', 'TIME']
             search_columns = ['UID', 'C', 'CMD']
 
-
         class Model2View(ModelView):
             datamodel = SQLAInterface(Model2)
             list_columns = ['field_integer', 'field_float', 'field_string', 'field_method', 'group.field_string']
@@ -108,7 +108,6 @@ class FlaskTestCase(unittest.TestCase):
 
         class Model1CompactView(CompactCRUDMixin, ModelView):
             datamodel = SQLAInterface(Model1)
-
 
         class Model1Filtered1View(ModelView):
             datamodel = SQLAInterface(Model1)
@@ -395,7 +394,7 @@ class FlaskTestCase(unittest.TestCase):
         self.insert_data2()
 
         # Base filter string starts with
-        rv = client.get('/model2view/add?next=%2Fmodel2view%2Flist%2F')
+        rv = client.get('/model2view/add')
         data = rv.data.decode('utf-8')
         ok_('G1' in data)
         ok_('G2' not in data)
@@ -517,7 +516,6 @@ class FlaskTestCase(unittest.TestCase):
         data = rv.data.decode('utf-8')
         ok_('field_method_value' in data)
 
-
     def test_compactCRUDMixin(self):
         """
             Test CompactCRUD Mixin view
@@ -527,7 +525,6 @@ class FlaskTestCase(unittest.TestCase):
         self.insert_data2()
         rv = client.get('/model1compactview/list/')
         eq_(rv.status_code, 200)
-
 
     def test_charts_view(self):
         """
