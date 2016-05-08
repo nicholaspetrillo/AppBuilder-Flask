@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     
@@ -9,13 +9,13 @@
     
     <link rel="stylesheet" href="_static/basic.css" type="text/css" />
     <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
-    <link rel="stylesheet" href="_static/bootswatch-3.3.4/flatly/bootstrap.min.css" type="text/css" />
+    <link rel="stylesheet" href="_static/bootswatch-3.3.6/flatly/bootstrap.min.css" type="text/css" />
     <link rel="stylesheet" href="_static/bootstrap-sphinx.css" type="text/css" />
     
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    './',
-        VERSION:     '1.6.0',
+        VERSION:     '1.6.1',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  true
@@ -26,7 +26,7 @@
     <script type="text/javascript" src="_static/doctools.js"></script>
     <script type="text/javascript" src="_static/js/jquery-1.11.0.min.js"></script>
     <script type="text/javascript" src="_static/js/jquery-fix.js"></script>
-    <script type="text/javascript" src="_static/bootstrap-3.3.4/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="_static/bootstrap-3.3.6/js/bootstrap.min.js"></script>
     <script type="text/javascript" src="_static/bootstrap-sphinx.js"></script>
     <link rel="top" title="Flask AppBuilder" href="index.html" />
     <link rel="next" title="Version Migration" href="versionmigration.html" />
@@ -65,7 +65,7 @@
         </button>
         <a class="navbar-brand" href="index.html">
           Flask-AppBuilder</a>
-        <span class="navbar-text navbar-version pull-left"><b>1.6.0</b></span>
+        <span class="navbar-text navbar-version pull-left"><b>1.6.1</b></span>
       </div>
 
         <div class="collapse navbar-collapse nav-collapse">
@@ -114,7 +114,7 @@
 <li class="toctree-l1"><a class="reference internal" href="user_registration.html">User Registration</a></li>
 </ul>
 <ul class="current">
-<li class="toctree-l1 current"><a class="current reference internal" href="">API Reference</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">API Reference</a></li>
 <li class="toctree-l1"><a class="reference internal" href="versionmigration.html">Version Migration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="versions.html">Versions</a></li>
 </ul>
@@ -217,7 +217,7 @@
 
 <div class="container">
   <div class="row">
-    <div class="col-md-12">
+    <div class="col-md-12 content">
       
   <div class="section" id="api-reference">
 <h1>API Reference<a class="headerlink" href="#api-reference" title="Permalink to this headline">¶</a></h1>
@@ -233,23 +233,23 @@ This is were you will register all your views
 and create the menu structure.
 Will hold your flask app object, all your views, and security classes.</p>
 <p>initialize your application like this for SQLAlchemy:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="kn">from</span> <span class="nn">flask</span> <span class="kn">import</span> <span class="n">Flask</span>
-<span class="kn">from</span> <span class="nn">flask.ext.appbuilder</span> <span class="kn">import</span> <span class="n">SQLA</span><span class="p">,</span> <span class="n">AppBuilder</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">flask</span> <span class="k">import</span> <span class="n">Flask</span>
+<span class="kn">from</span> <span class="nn">flask.ext.appbuilder</span> <span class="k">import</span> <span class="n">SQLA</span><span class="p">,</span> <span class="n">AppBuilder</span>
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="n">__name__</span><span class="p">)</span>
-<span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">from_object</span><span class="p">(</span><span class="s">&#39;config&#39;</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">from_object</span><span class="p">(</span><span class="s1">&#39;config&#39;</span><span class="p">)</span>
 <span class="n">db</span> <span class="o">=</span> <span class="n">SQLA</span><span class="p">(</span><span class="n">app</span><span class="p">)</span>
 <span class="n">appbuilder</span> <span class="o">=</span> <span class="n">AppBuilder</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">db</span><span class="o">.</span><span class="n">session</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>When using MongoEngine:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="kn">from</span> <span class="nn">flask</span> <span class="kn">import</span> <span class="n">Flask</span>
-<span class="kn">from</span> <span class="nn">flask_appbuilder</span> <span class="kn">import</span> <span class="n">AppBuilder</span>
-<span class="kn">from</span> <span class="nn">flask_appbuilder.security.mongoengine.manager</span> <span class="kn">import</span> <span class="n">SecurityManager</span>
-<span class="kn">from</span> <span class="nn">flask_mongoengine</span> <span class="kn">import</span> <span class="n">MongoEngine</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">flask</span> <span class="k">import</span> <span class="n">Flask</span>
+<span class="kn">from</span> <span class="nn">flask_appbuilder</span> <span class="k">import</span> <span class="n">AppBuilder</span>
+<span class="kn">from</span> <span class="nn">flask_appbuilder.security.mongoengine.manager</span> <span class="k">import</span> <span class="n">SecurityManager</span>
+<span class="kn">from</span> <span class="nn">flask_mongoengine</span> <span class="k">import</span> <span class="n">MongoEngine</span>
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="n">__name__</span><span class="p">)</span>
-<span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">from_object</span><span class="p">(</span><span class="s">&#39;config&#39;</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">from_object</span><span class="p">(</span><span class="s1">&#39;config&#39;</span><span class="p">)</span>
 <span class="n">dbmongo</span> <span class="o">=</span> <span class="n">MongoEngine</span><span class="p">(</span><span class="n">app</span><span class="p">)</span>
 <span class="n">appbuilder</span> <span class="o">=</span> <span class="n">AppBuilder</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">security_manager_class</span><span class="o">=</span><span class="n">SecurityManager</span><span class="p">)</span>
 </pre></div>
@@ -348,19 +348,19 @@ if absent param name will be used</li>
 </tbody>
 </table>
 <p>Examples:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="n">appbuilder</span> <span class="o">=</span> <span class="n">AppBuilder</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">db</span><span class="p">)</span>
-<span class="c"># Register a view, rendering a top menu without icon.</span>
-<span class="n">appbuilder</span><span class="o">.</span><span class="n">add_view</span><span class="p">(</span><span class="n">MyModelView</span><span class="p">(),</span> <span class="s">&quot;My View&quot;</span><span class="p">)</span>
-<span class="c"># or not instantiated</span>
-<span class="n">appbuilder</span><span class="o">.</span><span class="n">add_view</span><span class="p">(</span><span class="n">MyModelView</span><span class="p">,</span> <span class="s">&quot;My View&quot;</span><span class="p">)</span>
-<span class="c"># Register a view, a submenu &quot;Other View&quot; from &quot;Other&quot; with a phone icon.</span>
-<span class="n">appbuilder</span><span class="o">.</span><span class="n">add_view</span><span class="p">(</span><span class="n">MyOtherModelView</span><span class="p">,</span> <span class="s">&quot;Other View&quot;</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="s">&#39;fa-phone&#39;</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="s">&quot;Others&quot;</span><span class="p">)</span>
-<span class="c"># Register a view, with category icon and translation.</span>
-<span class="n">appbuilder</span><span class="o">.</span><span class="n">add_view</span><span class="p">(</span><span class="n">YetOtherModelView</span><span class="p">(),</span> <span class="s">&quot;Other View&quot;</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="s">&#39;fa-phone&#39;</span><span class="p">,</span>
-                <span class="n">label</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s">&#39;Other View&#39;</span><span class="p">),</span> <span class="n">category</span><span class="o">=</span><span class="s">&quot;Others&quot;</span><span class="p">,</span> <span class="n">category_icon</span><span class="o">=</span><span class="s">&#39;fa-envelop&#39;</span><span class="p">,</span>
-                <span class="n">category_label</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s">&#39;Other View&#39;</span><span class="p">))</span>
-<span class="c"># Add a link</span>
-<span class="n">appbuilder</span><span class="o">.</span><span class="n">add_link</span><span class="p">(</span><span class="s">&quot;google&quot;</span><span class="p">,</span> <span class="n">href</span><span class="o">=</span><span class="s">&quot;www.google.com&quot;</span><span class="p">,</span> <span class="n">icon</span> <span class="o">=</span> <span class="s">&quot;fa-google-plus&quot;</span><span class="p">)</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">appbuilder</span> <span class="o">=</span> <span class="n">AppBuilder</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">db</span><span class="p">)</span>
+<span class="c1"># Register a view, rendering a top menu without icon.</span>
+<span class="n">appbuilder</span><span class="o">.</span><span class="n">add_view</span><span class="p">(</span><span class="n">MyModelView</span><span class="p">(),</span> <span class="s2">&quot;My View&quot;</span><span class="p">)</span>
+<span class="c1"># or not instantiated</span>
+<span class="n">appbuilder</span><span class="o">.</span><span class="n">add_view</span><span class="p">(</span><span class="n">MyModelView</span><span class="p">,</span> <span class="s2">&quot;My View&quot;</span><span class="p">)</span>
+<span class="c1"># Register a view, a submenu &quot;Other View&quot; from &quot;Other&quot; with a phone icon.</span>
+<span class="n">appbuilder</span><span class="o">.</span><span class="n">add_view</span><span class="p">(</span><span class="n">MyOtherModelView</span><span class="p">,</span> <span class="s2">&quot;Other View&quot;</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="s1">&#39;fa-phone&#39;</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="s2">&quot;Others&quot;</span><span class="p">)</span>
+<span class="c1"># Register a view, with category icon and translation.</span>
+<span class="n">appbuilder</span><span class="o">.</span><span class="n">add_view</span><span class="p">(</span><span class="n">YetOtherModelView</span><span class="p">(),</span> <span class="s2">&quot;Other View&quot;</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="s1">&#39;fa-phone&#39;</span><span class="p">,</span>
+                <span class="n">label</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s1">&#39;Other View&#39;</span><span class="p">),</span> <span class="n">category</span><span class="o">=</span><span class="s2">&quot;Others&quot;</span><span class="p">,</span> <span class="n">category_icon</span><span class="o">=</span><span class="s1">&#39;fa-envelop&#39;</span><span class="p">,</span>
+                <span class="n">category_label</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s1">&#39;Other View&#39;</span><span class="p">))</span>
+<span class="c1"># Add a link</span>
+<span class="n">appbuilder</span><span class="o">.</span><span class="n">add_link</span><span class="p">(</span><span class="s2">&quot;google&quot;</span><span class="p">,</span> <span class="n">href</span><span class="o">=</span><span class="s2">&quot;www.google.com&quot;</span><span class="p">,</span> <span class="n">icon</span> <span class="o">=</span> <span class="s2">&quot;fa-google-plus&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -521,20 +521,20 @@ permissions.</p>
 <p>Note that you should use &#64;has_access to execute after &#64;permission_name
 like on the following example.</p>
 <p>Use it like this to aggregate permissions for your methods:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="k">class</span> <span class="nc">MyModelView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">MyModelView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
     <span class="n">datamodel</span> <span class="o">=</span> <span class="n">SQLAInterface</span><span class="p">(</span><span class="n">MyModel</span><span class="p">)</span>
 
     <span class="nd">@has_access</span>
-    <span class="nd">@permission_name</span><span class="p">(</span><span class="s">&#39;GeneralXPTO_Permission&#39;</span><span class="p">)</span>
-    <span class="nd">@expose</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s">&#39;/xpto&#39;</span><span class="p">)</span>
+    <span class="nd">@permission_name</span><span class="p">(</span><span class="s1">&#39;GeneralXPTO_Permission&#39;</span><span class="p">)</span>
+    <span class="nd">@expose</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s1">&#39;/xpto&#39;</span><span class="p">)</span>
     <span class="k">def</span> <span class="nf">xpto</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s">&quot;Your on xpto&quot;</span>
+        <span class="k">return</span> <span class="s2">&quot;Your on xpto&quot;</span>
 
     <span class="nd">@has_access</span>
-    <span class="nd">@permission_name</span><span class="p">(</span><span class="s">&#39;GeneralXPTO_Permission&#39;</span><span class="p">)</span>
-    <span class="nd">@expose</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s">&#39;/xpto2&#39;</span><span class="p">)</span>
+    <span class="nd">@permission_name</span><span class="p">(</span><span class="s1">&#39;GeneralXPTO_Permission&#39;</span><span class="p">)</span>
+    <span class="nd">@expose</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s1">&#39;/xpto2&#39;</span><span class="p">)</span>
     <span class="k">def</span> <span class="nf">xpto2</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s">&quot;Your on xpto2&quot;</span>
+        <span class="k">return</span> <span class="s2">&quot;Your on xpto2&quot;</span>
 </pre></div>
 </div>
 <table class="docutils field-list" frame="void" rules="none">
@@ -555,19 +555,19 @@ like on the following example.</p>
 <code class="descclassname">flask.ext.appbuilder.models.decorators.</code><code class="descname">renders</code><span class="sig-paren">(</span><em>col_name</em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flask_appbuilder/models/decorators.html#renders"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#flask.ext.appbuilder.models.decorators.renders" title="Permalink to this definition">¶</a></dt>
 <dd><p>Use this decorator to map your custom Model properties to actual 
 Model db properties. As an example:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="k">class</span> <span class="nc">MyModel</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
-    <span class="nb">id</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span><span class="n">Integer</span><span class="p">,</span> <span class="n">primary_key</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span><span class="n">String</span><span class="p">(</span><span class="mi">50</span><span class="p">),</span> <span class="n">unique</span> <span class="o">=</span> <span class="bp">True</span><span class="p">,</span> <span class="n">nullable</span><span class="o">=</span><span class="bp">False</span><span class="p">)</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">MyModel</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="nb">id</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span><span class="n">Integer</span><span class="p">,</span> <span class="n">primary_key</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span><span class="n">String</span><span class="p">(</span><span class="mi">50</span><span class="p">),</span> <span class="n">unique</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">nullable</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
     <span class="n">custom</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">))</span>
     
-    <span class="nd">@renders</span><span class="p">(</span><span class="s">&#39;custom&#39;</span><span class="p">)</span>
+    <span class="nd">@renders</span><span class="p">(</span><span class="s1">&#39;custom&#39;</span><span class="p">)</span>
     <span class="k">def</span> <span class="nf">my_custom</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="c"># will render this columns as bold on ListWidget</span>
-        <span class="k">return</span> <span class="n">Markup</span><span class="p">(</span><span class="s">&#39;&lt;b&gt;&#39;</span> <span class="o">+</span> <span class="n">custom</span> <span class="o">+</span> <span class="s">&#39;&lt;/b&gt;&#39;</span><span class="p">)</span>
+        <span class="c1"># will render this columns as bold on ListWidget</span>
+        <span class="k">return</span> <span class="n">Markup</span><span class="p">(</span><span class="s1">&#39;&lt;b&gt;&#39;</span> <span class="o">+</span> <span class="n">custom</span> <span class="o">+</span> <span class="s1">&#39;&lt;/b&gt;&#39;</span><span class="p">)</span>
         
 <span class="k">class</span> <span class="nc">MyModelView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
     <span class="n">datamodel</span> <span class="o">=</span> <span class="n">SQLAInterface</span><span class="p">(</span><span class="n">MyTable</span><span class="p">)</span>
-    <span class="n">list_columns</span> <span class="o">=</span> <span class="p">[</span><span class="s">&#39;name&#39;</span><span class="p">,</span> <span class="s">&#39;my_custom&#39;</span><span class="p">]</span>
+    <span class="n">list_columns</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">,</span> <span class="s1">&#39;my_custom&#39;</span><span class="p">]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -607,8 +607,8 @@ it&#8217;s constructor will register your exposed urls on flask as a Blueprint.<
 <code class="descname">base_permissions</code><em class="property"> = None</em><a class="headerlink" href="#flask.ext.appbuilder.baseviews.BaseView.base_permissions" title="Permalink to this definition">¶</a></dt>
 <dd><p>List with allowed base permission.
 Use it like this if you want to restrict your view to readonly:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="k">class</span> <span class="nc">MyView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
-    <span class="n">base_permissions</span> <span class="o">=</span> <span class="p">[</span><span class="s">&#39;can_list&#39;</span><span class="p">,</span><span class="s">&#39;can_show&#39;</span><span class="p">]</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">MyView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
+    <span class="n">base_permissions</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;can_list&#39;</span><span class="p">,</span><span class="s1">&#39;can_show&#39;</span><span class="p">]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -729,13 +729,13 @@ Customize ModelView and ChartView overriding this properties</p>
 <code class="descname">base_filters</code><em class="property"> = None</em><a class="headerlink" href="#flask.ext.appbuilder.baseviews.BaseModelView.base_filters" title="Permalink to this definition">¶</a></dt>
 <dd><p>Filter the view use: [[&#8216;column_name&#8217;,BaseFilter,&#8217;value&#8217;],]</p>
 <p>example:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="k">def</span> <span class="nf">get_user</span><span class="p">():</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">get_user</span><span class="p">():</span>
     <span class="k">return</span> <span class="n">g</span><span class="o">.</span><span class="n">user</span>
 
 <span class="k">class</span> <span class="nc">MyView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
     <span class="n">datamodel</span> <span class="o">=</span> <span class="n">SQLAInterface</span><span class="p">(</span><span class="n">MyTable</span><span class="p">)</span>
-    <span class="n">base_filters</span> <span class="o">=</span> <span class="p">[[</span><span class="s">&#39;created_by&#39;</span><span class="p">,</span> <span class="n">FilterEqualFunction</span><span class="p">,</span> <span class="n">get_user</span><span class="p">],</span>
-                    <span class="p">[</span><span class="s">&#39;name&#39;</span><span class="p">,</span> <span class="n">FilterStartsWith</span><span class="p">,</span> <span class="s">&#39;a&#39;</span><span class="p">]]</span>
+    <span class="n">base_filters</span> <span class="o">=</span> <span class="p">[[</span><span class="s1">&#39;created_by&#39;</span><span class="p">,</span> <span class="n">FilterEqualFunction</span><span class="p">,</span> <span class="n">get_user</span><span class="p">],</span>
+                    <span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">,</span> <span class="n">FilterStartsWith</span><span class="p">,</span> <span class="s1">&#39;a&#39;</span><span class="p">]]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -744,9 +744,9 @@ Customize ModelView and ChartView overriding this properties</p>
 <dt id="flask.ext.appbuilder.baseviews.BaseModelView.base_order">
 <code class="descname">base_order</code><em class="property"> = None</em><a class="headerlink" href="#flask.ext.appbuilder.baseviews.BaseModelView.base_order" title="Permalink to this definition">¶</a></dt>
 <dd><p>Use this property to set default ordering for lists (&#8216;col_name&#8217;,&#8217;asc|desc&#8217;):</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="k">class</span> <span class="nc">MyView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">MyView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
     <span class="n">datamodel</span> <span class="o">=</span> <span class="n">SQLAInterface</span><span class="p">(</span><span class="n">MyTable</span><span class="p">)</span>
-    <span class="n">base_order</span> <span class="o">=</span> <span class="p">(</span><span class="s">&#39;my_column_name&#39;</span><span class="p">,</span><span class="s">&#39;asc&#39;</span><span class="p">)</span>
+    <span class="n">base_order</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;my_column_name&#39;</span><span class="p">,</span><span class="s1">&#39;asc&#39;</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -755,7 +755,7 @@ Customize ModelView and ChartView overriding this properties</p>
 <dt id="flask.ext.appbuilder.baseviews.BaseModelView.datamodel">
 <code class="descname">datamodel</code><em class="property"> = None</em><a class="headerlink" href="#flask.ext.appbuilder.baseviews.BaseModelView.datamodel" title="Permalink to this definition">¶</a></dt>
 <dd><p>Your sqla model you must initialize it like:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="k">class</span> <span class="nc">MyView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">MyView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
     <span class="n">datamodel</span> <span class="o">=</span> <span class="n">SQLAInterface</span><span class="p">(</span><span class="n">MyTable</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -766,9 +766,9 @@ Customize ModelView and ChartView overriding this properties</p>
 <code class="descname">label_columns</code><em class="property"> = None</em><a class="headerlink" href="#flask.ext.appbuilder.baseviews.BaseModelView.label_columns" title="Permalink to this definition">¶</a></dt>
 <dd><p>Dictionary of labels for your columns, override this if you want diferent pretify labels</p>
 <p>example (will just override the label for name column):</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="k">class</span> <span class="nc">MyView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">MyView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
     <span class="n">datamodel</span> <span class="o">=</span> <span class="n">SQLAInterface</span><span class="p">(</span><span class="n">MyTable</span><span class="p">)</span>
-    <span class="n">label_columns</span> <span class="o">=</span> <span class="p">{</span><span class="s">&#39;name&#39;</span><span class="p">:</span><span class="s">&#39;My Name Label Override&#39;</span><span class="p">}</span>
+    <span class="n">label_columns</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span><span class="s1">&#39;My Name Label Override&#39;</span><span class="p">}</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -778,9 +778,9 @@ Customize ModelView and ChartView overriding this properties</p>
 <code class="descname">search_columns</code><em class="property"> = None</em><a class="headerlink" href="#flask.ext.appbuilder.baseviews.BaseModelView.search_columns" title="Permalink to this definition">¶</a></dt>
 <dd><p>List with allowed search columns, if not provided all possible search columns will be used
 If you want to limit the search (<em>filter</em>) columns possibilities, define it with a list of column names from your model:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="k">class</span> <span class="nc">MyView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">MyView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
     <span class="n">datamodel</span> <span class="o">=</span> <span class="n">SQLAInterface</span><span class="p">(</span><span class="n">MyTable</span><span class="p">)</span>
-    <span class="n">search_columns</span> <span class="o">=</span> <span class="p">[</span><span class="s">&#39;name&#39;</span><span class="p">,</span><span class="s">&#39;address&#39;</span><span class="p">]</span>
+    <span class="n">search_columns</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">,</span><span class="s1">&#39;address&#39;</span><span class="p">]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -815,9 +815,9 @@ the related models to filter, the value for each key, is a list of lists with th
 same format as base_filter
 {&#8216;relation col name&#8217;:[[&#8216;Related model col&#8217;,FilterClass,&#8217;Filter Value&#8217;],...],...}
 Add a custom filter to form related fields:</p>
-<div class="highlight-python"><div class="highlight"><pre>class ContactModelView(ModelView):
-    datamodel = SQLAModel(Contact, db.session)
-    search_form_query_rel_fields = [(&#39;group&#39;:[[&#39;name&#39;,FilterStartsWith,&#39;W&#39;]]}
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">ContactModelView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
+    <span class="n">datamodel</span> <span class="o">=</span> <span class="n">SQLAModel</span><span class="p">(</span><span class="n">Contact</span><span class="p">,</span> <span class="n">db</span><span class="o">.</span><span class="n">session</span><span class="p">)</span>
+    <span class="n">search_form_query_rel_fields</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">&#39;group&#39;</span><span class="p">:[[</span><span class="s1">&#39;name&#39;</span><span class="p">,</span><span class="n">FilterStartsWith</span><span class="p">,</span><span class="s1">&#39;W&#39;</span><span class="p">]]}</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -882,9 +882,9 @@ the related models to filter, the value for each key, is a list of lists with th
 same format as base_filter
 {&#8216;relation col name&#8217;:[[&#8216;Related model col&#8217;,FilterClass,&#8217;Filter Value&#8217;],...],...}
 Add a custom filter to form related fields:</p>
-<div class="highlight-python"><div class="highlight"><pre>class ContactModelView(ModelView):
-    datamodel = SQLAModel(Contact, db.session)
-    add_form_query_rel_fields = [(&#39;group&#39;:[[&#39;name&#39;,FilterStartsWith,&#39;W&#39;]]}
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">ContactModelView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
+    <span class="n">datamodel</span> <span class="o">=</span> <span class="n">SQLAModel</span><span class="p">(</span><span class="n">Contact</span><span class="p">,</span> <span class="n">db</span><span class="o">.</span><span class="n">session</span><span class="p">)</span>
+    <span class="n">add_form_query_rel_fields</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">&#39;group&#39;</span><span class="p">:[[</span><span class="s1">&#39;name&#39;</span><span class="p">,</span><span class="n">FilterStartsWith</span><span class="p">,</span><span class="s1">&#39;W&#39;</span><span class="p">]]}</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -912,10 +912,10 @@ Add a custom filter to form related fields:</p>
 <dt id="flask.ext.appbuilder.baseviews.BaseCRUDView.description_columns">
 <code class="descname">description_columns</code><em class="property"> = None</em><a class="headerlink" href="#flask.ext.appbuilder.baseviews.BaseCRUDView.description_columns" title="Permalink to this definition">¶</a></dt>
 <dd><p>Dictionary with column descriptions that will be shown on the forms:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="k">class</span> <span class="nc">MyView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">MyView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
     <span class="n">datamodel</span> <span class="o">=</span> <span class="n">SQLAModel</span><span class="p">(</span><span class="n">MyTable</span><span class="p">,</span> <span class="n">db</span><span class="o">.</span><span class="n">session</span><span class="p">)</span>
 
-    <span class="n">description_columns</span> <span class="o">=</span> <span class="p">{</span><span class="s">&#39;name&#39;</span><span class="p">:</span><span class="s">&#39;your models name column&#39;</span><span class="p">,</span><span class="s">&#39;address&#39;</span><span class="p">:</span><span class="s">&#39;the address column&#39;</span><span class="p">}</span>
+    <span class="n">description_columns</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span><span class="s1">&#39;your models name column&#39;</span><span class="p">,</span><span class="s1">&#39;address&#39;</span><span class="p">:</span><span class="s1">&#39;the address column&#39;</span><span class="p">}</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -960,9 +960,9 @@ the related models to filter, the value for each key, is a list of lists with th
 same format as base_filter
 {&#8216;relation col name&#8217;:[[&#8216;Related model col&#8217;,FilterClass,&#8217;Filter Value&#8217;],...],...}
 Add a custom filter to form related fields:</p>
-<div class="highlight-python"><div class="highlight"><pre>class ContactModelView(ModelView):
-    datamodel = SQLAModel(Contact, db.session)
-    add_form_query_rel_fields = [(&#39;group&#39;:[[&#39;name&#39;,FilterStartsWith,&#39;W&#39;]]}
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">ContactModelView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
+    <span class="n">datamodel</span> <span class="o">=</span> <span class="n">SQLAModel</span><span class="p">(</span><span class="n">Contact</span><span class="p">,</span> <span class="n">db</span><span class="o">.</span><span class="n">session</span><span class="p">)</span>
+    <span class="n">add_form_query_rel_fields</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">&#39;group&#39;</span><span class="p">:[[</span><span class="s1">&#39;name&#39;</span><span class="p">,</span><span class="n">FilterStartsWith</span><span class="p">,</span><span class="s1">&#39;W&#39;</span><span class="p">]]}</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1078,7 +1078,7 @@ Use it to control the order of the display</p>
 <code class="descname">related_views</code><em class="property"> = None</em><a class="headerlink" href="#flask.ext.appbuilder.baseviews.BaseCRUDView.related_views" title="Permalink to this definition">¶</a></dt>
 <dd><p>List with ModelView classes
 Will be displayed related with this one using relationship sqlalchemy property:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="k">class</span> <span class="nc">MyView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">MyView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
     <span class="n">datamodel</span> <span class="o">=</span> <span class="n">SQLAModel</span><span class="p">(</span><span class="n">Group</span><span class="p">,</span> <span class="n">db</span><span class="o">.</span><span class="n">session</span><span class="p">)</span>
     <span class="n">related_views</span> <span class="o">=</span> <span class="p">[</span><span class="n">MyOtherRelatedView</span><span class="p">]</span>
 </pre></div>
@@ -1102,12 +1102,12 @@ Use it to control the order of the display</p>
 <dt id="flask.ext.appbuilder.baseviews.BaseCRUDView.show_fieldsets">
 <code class="descname">show_fieldsets</code><em class="property"> = None</em><a class="headerlink" href="#flask.ext.appbuilder.baseviews.BaseCRUDView.show_fieldsets" title="Permalink to this definition">¶</a></dt>
 <dd><p>show fieldsets django style [(&lt;&#8217;TITLE&#8217;<a href="#id1"><span class="problematic" id="id2">|</span></a>None&gt;, {&#8216;fields&#8217;:[&lt;F1&gt;,&lt;F2&gt;,...]}),....]</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="k">class</span> <span class="nc">MyView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">MyView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
     <span class="n">datamodel</span> <span class="o">=</span> <span class="n">SQLAModel</span><span class="p">(</span><span class="n">MyTable</span><span class="p">,</span> <span class="n">db</span><span class="o">.</span><span class="n">session</span><span class="p">)</span>
 
     <span class="n">show_fieldsets</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="p">(</span><span class="s">&#39;Summary&#39;</span><span class="p">,{</span><span class="s">&#39;fields&#39;</span><span class="p">:[</span><span class="s">&#39;name&#39;</span><span class="p">,</span><span class="s">&#39;address&#39;</span><span class="p">,</span><span class="s">&#39;group&#39;</span><span class="p">]}),</span>
-        <span class="p">(</span><span class="s">&#39;Personal Info&#39;</span><span class="p">,{</span><span class="s">&#39;fields&#39;</span><span class="p">:[</span><span class="s">&#39;birthday&#39;</span><span class="p">,</span><span class="s">&#39;personal_phone&#39;</span><span class="p">],</span><span class="s">&#39;expanded&#39;</span><span class="p">:</span><span class="bp">False</span><span class="p">}),</span>
+        <span class="p">(</span><span class="s1">&#39;Summary&#39;</span><span class="p">,{</span><span class="s1">&#39;fields&#39;</span><span class="p">:[</span><span class="s1">&#39;name&#39;</span><span class="p">,</span><span class="s1">&#39;address&#39;</span><span class="p">,</span><span class="s1">&#39;group&#39;</span><span class="p">]}),</span>
+        <span class="p">(</span><span class="s1">&#39;Personal Info&#39;</span><span class="p">,{</span><span class="s1">&#39;fields&#39;</span><span class="p">:[</span><span class="s1">&#39;birthday&#39;</span><span class="p">,</span><span class="s1">&#39;personal_phone&#39;</span><span class="p">],</span><span class="s1">&#39;expanded&#39;</span><span class="p">:</span><span class="kc">False</span><span class="p">}),</span>
         <span class="p">]</span>
 </pre></div>
 </div>
@@ -1209,7 +1209,7 @@ so all properties from the parent class can be overriden.</p>
 <em class="property">class </em><code class="descclassname">flask.ext.appbuilder.views.</code><code class="descname">MultipleView</code><span class="sig-paren">(</span><em>**kwargs</em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flask_appbuilder/views.html#MultipleView"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#flask.ext.appbuilder.views.MultipleView" title="Permalink to this definition">¶</a></dt>
 <dd><p>Use this view to render multiple views on the same page, exposed on the list endpoint.</p>
 <p>example (after defining GroupModelView and ContactModelView):</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="k">class</span> <span class="nc">MultipleViewsExp</span><span class="p">(</span><span class="n">MultipleView</span><span class="p">):</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">MultipleViewsExp</span><span class="p">(</span><span class="n">MultipleView</span><span class="p">):</span>
     <span class="n">views</span> <span class="o">=</span> <span class="p">[</span><span class="n">GroupModelView</span><span class="p">,</span> <span class="n">ContactModelView</span><span class="p">]</span>
 </pre></div>
 </div>
@@ -1237,7 +1237,7 @@ so all properties from the parent class can be overriden.</p>
 linked by PK and FK, in a master/detail type with
 two lists.</p>
 <p>Master view will behave like a left menu:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="k">class</span> <span class="nc">DetailView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">DetailView</span><span class="p">(</span><span class="n">ModelView</span><span class="p">):</span>
     <span class="n">datamodel</span> <span class="o">=</span> <span class="n">SQLAInterface</span><span class="p">(</span><span class="n">DetailTable</span><span class="p">,</span> <span class="n">db</span><span class="o">.</span><span class="n">session</span><span class="p">)</span>
 
 <span class="k">class</span> <span class="nc">MasterView</span><span class="p">(</span><span class="n">MasterDetailView</span><span class="p">):</span>
@@ -1733,11 +1733,11 @@ return a dict with the information returned from the provider.
 The returned user info dict should have it&#8217;s keys with the same
 name as the User Model.</p>
 <p>Use it like this an example for GitHub</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="nd">@appbuilder.sm.oauth_user_info_getter</span>
-<span class="k">def</span> <span class="nf">my_oauth_user_info</span><span class="p">(</span><span class="n">sm</span><span class="p">,</span> <span class="n">provider</span><span class="p">,</span> <span class="n">response</span><span class="o">=</span><span class="bp">None</span><span class="p">):</span>
-    <span class="k">if</span> <span class="n">provider</span> <span class="o">==</span> <span class="s">&#39;github&#39;</span><span class="p">:</span>
-        <span class="n">me</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">oauth_remotes</span><span class="p">[</span><span class="n">provider</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s">&#39;user&#39;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s">&#39;username&#39;</span><span class="p">:</span> <span class="n">me</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s">&#39;login&#39;</span><span class="p">)}</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="nd">@appbuilder</span><span class="o">.</span><span class="n">sm</span><span class="o">.</span><span class="n">oauth_user_info_getter</span>
+<span class="k">def</span> <span class="nf">my_oauth_user_info</span><span class="p">(</span><span class="n">sm</span><span class="p">,</span> <span class="n">provider</span><span class="p">,</span> <span class="n">response</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">provider</span> <span class="o">==</span> <span class="s1">&#39;github&#39;</span><span class="p">:</span>
+        <span class="n">me</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">oauth_remotes</span><span class="p">[</span><span class="n">provider</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;user&#39;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s1">&#39;username&#39;</span><span class="p">:</span> <span class="n">me</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;login&#39;</span><span class="p">)}</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">{}</span>
 </pre></div>
@@ -1959,10 +1959,10 @@ want to implement a completely different registration process. If not,
 just inherit from RegisterUserDBView or RegisterUserOIDView depending on
 your authentication method.
 then override SecurityManager property that defines the class to use:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="kn">from</span> <span class="nn">flask.ext.appbuilder.security.registerviews</span> <span class="kn">import</span> <span class="n">RegisterUserDBView</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">flask.ext.appbuilder.security.registerviews</span> <span class="k">import</span> <span class="n">RegisterUserDBView</span>
 
 <span class="k">class</span> <span class="nc">MyRegisterUserDBView</span><span class="p">(</span><span class="n">BaseRegisterUser</span><span class="p">):</span>
-    <span class="n">email_template</span> <span class="o">=</span> <span class="s">&#39;register_mail.html&#39;</span>
+    <span class="n">email_template</span> <span class="o">=</span> <span class="s1">&#39;register_mail.html&#39;</span>
     <span class="o">...</span>
 
 
@@ -1971,7 +1971,7 @@ then override SecurityManager property that defines the class to use:</p>
 </pre></div>
 </div>
 <p>When instantiating AppBuilder set your own SecurityManager class:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="n">appbuilder</span> <span class="o">=</span> <span class="n">AppBuilder</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">db</span><span class="o">.</span><span class="n">session</span><span class="p">,</span> <span class="n">security_manager_class</span><span class="o">=</span><span class="n">MySecurityManager</span><span class="p">)</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">appbuilder</span> <span class="o">=</span> <span class="n">AppBuilder</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">db</span><span class="o">.</span><span class="n">session</span><span class="p">,</span> <span class="n">security_manager_class</span><span class="o">=</span><span class="n">MySecurityManager</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="method">
@@ -2050,9 +2050,9 @@ and activated</p>
 <dd><p>Use this function to get the user&#8217;s original filename.
 Filename is concatenated with &lt;UUID&gt;_sep_&lt;FILE NAME&gt;, to avoid collisions.
 Use this function on your models on an aditional function</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="k">class</span> <span class="nc">ProjectFiles</span><span class="p">(</span><span class="n">Base</span><span class="p">):</span>
-    <span class="nb">id</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span><span class="n">Integer</span><span class="p">,</span> <span class="n">primary_key</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
-    <span class="nb">file</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span><span class="n">FileColumn</span><span class="p">,</span> <span class="n">nullable</span><span class="o">=</span><span class="bp">False</span><span class="p">)</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">ProjectFiles</span><span class="p">(</span><span class="n">Base</span><span class="p">):</span>
+    <span class="nb">id</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span><span class="n">Integer</span><span class="p">,</span> <span class="n">primary_key</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">file</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span><span class="n">FileColumn</span><span class="p">,</span> <span class="n">nullable</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
     <span class="k">def</span> <span class="nf">file_name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">get_file_original_name</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file</span><span class="p">))</span>
@@ -2190,27 +2190,27 @@ to apply the aggregation</td>
 </tbody>
 </table>
 <p>The <strong>definitions</strong> property respects the following grammar:</p>
-<div class="highlight-python"><div class="highlight"><pre>definitions = [
-        {
-         &#39;label&#39;: &#39;label for chart definition&#39;,
-         &#39;group&#39;: &#39;&lt;COLNAME&gt;&#39;|&#39;&lt;MODEL FUNCNAME&gt;&#39;,
-         &#39;formatter&#39;: &lt;FUNC FORMATTER FOR GROUP COL&gt;,
-         &#39;series&#39;: [&#39;&lt;COLNAME&gt;&#39;|&#39;&lt;MODEL FUNCNAME&gt;&#39;,...]
-        }, ...
-      ]
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="n">definitions</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">{</span>
+         <span class="s1">&#39;label&#39;</span><span class="p">:</span> <span class="s1">&#39;label for chart definition&#39;</span><span class="p">,</span>
+         <span class="s1">&#39;group&#39;</span><span class="p">:</span> <span class="s1">&#39;&lt;COLNAME&gt;&#39;</span><span class="o">|</span><span class="s1">&#39;&lt;MODEL FUNCNAME&gt;&#39;</span><span class="p">,</span>
+         <span class="s1">&#39;formatter&#39;</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">FUNC</span> <span class="n">FORMATTER</span> <span class="n">FOR</span> <span class="n">GROUP</span> <span class="n">COL</span><span class="o">&gt;</span><span class="p">,</span>
+         <span class="s1">&#39;series&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;&lt;COLNAME&gt;&#39;</span><span class="o">|</span><span class="s1">&#39;&lt;MODEL FUNCNAME&gt;&#39;</span><span class="p">,</span><span class="o">...</span><span class="p">]</span>
+        <span class="p">},</span> <span class="o">...</span>
+      <span class="p">]</span>
 </pre></div>
 </div>
 <p>example:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="k">class</span> <span class="nc">CountryDirectChartView</span><span class="p">(</span><span class="n">DirectByChartView</span><span class="p">):</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">CountryDirectChartView</span><span class="p">(</span><span class="n">DirectByChartView</span><span class="p">):</span>
     <span class="n">datamodel</span> <span class="o">=</span> <span class="n">SQLAInterface</span><span class="p">(</span><span class="n">CountryStats</span><span class="p">)</span>
-    <span class="n">chart_title</span> <span class="o">=</span> <span class="s">&#39;Direct Data Example&#39;</span>
+    <span class="n">chart_title</span> <span class="o">=</span> <span class="s1">&#39;Direct Data Example&#39;</span>
 
     <span class="n">definitions</span> <span class="o">=</span> <span class="p">[</span>
         <span class="p">{</span>
-            <span class="s">&#39;label&#39;</span><span class="p">:</span> <span class="s">&#39;Unemployment&#39;</span><span class="p">,</span>
-            <span class="s">&#39;group&#39;</span><span class="p">:</span> <span class="s">&#39;stat_date&#39;</span><span class="p">,</span>
-            <span class="s">&#39;series&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s">&#39;unemployed_perc&#39;</span><span class="p">,</span>
-                <span class="s">&#39;college_perc&#39;</span><span class="p">]</span>
+            <span class="s1">&#39;label&#39;</span><span class="p">:</span> <span class="s1">&#39;Unemployment&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;group&#39;</span><span class="p">:</span> <span class="s1">&#39;stat_date&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;series&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;unemployed_perc&#39;</span><span class="p">,</span>
+                <span class="s1">&#39;college_perc&#39;</span><span class="p">]</span>
         <span class="p">}</span>
     <span class="p">]</span>
 </pre></div>
@@ -2251,27 +2251,27 @@ to apply the aggregation</td>
 </tr>
 </tbody>
 </table>
-<div class="highlight-python"><div class="highlight"><pre>[{
-    &#39;label&#39;: &#39;String&#39;,
-    &#39;group&#39;: &#39;&lt;COLNAME&gt;&#39;|&#39;&lt;FUNCNAME&gt;&#39;
-    &#39;formatter: &lt;FUNC&gt;
-    &#39;series&#39;: [(&lt;AGGR FUNC&gt;, &lt;COLNAME&gt;|&#39;&lt;FUNCNAME&gt;&#39;),...]
-    }
-]
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="p">[{</span>
+    <span class="s1">&#39;label&#39;</span><span class="p">:</span> <span class="s1">&#39;String&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;group&#39;</span><span class="p">:</span> <span class="s1">&#39;&lt;COLNAME&gt;&#39;</span><span class="o">|</span><span class="s1">&#39;&lt;FUNCNAME&gt;&#39;</span>
+    <span class="s1">&#39;formatter: &lt;FUNC&gt;</span>
+    <span class="s1">&#39;series&#39;</span><span class="p">:</span> <span class="p">[(</span><span class="o">&lt;</span><span class="n">AGGR</span> <span class="n">FUNC</span><span class="o">&gt;</span><span class="p">,</span> <span class="o">&lt;</span><span class="n">COLNAME</span><span class="o">&gt;|</span><span class="s1">&#39;&lt;FUNCNAME&gt;&#39;</span><span class="p">),</span><span class="o">...</span><span class="p">]</span>
+    <span class="p">}</span>
+<span class="p">]</span>
 </pre></div>
 </div>
 <p>example:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="k">class</span> <span class="nc">CountryGroupByChartView</span><span class="p">(</span><span class="n">GroupByChartView</span><span class="p">):</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">CountryGroupByChartView</span><span class="p">(</span><span class="n">GroupByChartView</span><span class="p">):</span>
     <span class="n">datamodel</span> <span class="o">=</span> <span class="n">SQLAInterface</span><span class="p">(</span><span class="n">CountryStats</span><span class="p">)</span>
-    <span class="n">chart_title</span> <span class="o">=</span> <span class="s">&#39;Statistics&#39;</span>
+    <span class="n">chart_title</span> <span class="o">=</span> <span class="s1">&#39;Statistics&#39;</span>
 
 <span class="n">definitions</span> <span class="o">=</span> <span class="p">[</span>
     <span class="p">{</span>
-        <span class="s">&#39;label&#39;</span><span class="p">:</span> <span class="s">&#39;Country Stat&#39;</span><span class="p">,</span>
-        <span class="s">&#39;group&#39;</span><span class="p">:</span> <span class="s">&#39;country&#39;</span><span class="p">,</span>
-        <span class="s">&#39;series&#39;</span><span class="p">:</span> <span class="p">[(</span><span class="n">aggregate_avg</span><span class="p">,</span> <span class="s">&#39;unemployed_perc&#39;</span><span class="p">),</span>
-               <span class="p">(</span><span class="n">aggregate_avg</span><span class="p">,</span> <span class="s">&#39;population&#39;</span><span class="p">),</span>
-               <span class="p">(</span><span class="n">aggregate_avg</span><span class="p">,</span> <span class="s">&#39;college_perc&#39;</span><span class="p">)</span>
+        <span class="s1">&#39;label&#39;</span><span class="p">:</span> <span class="s1">&#39;Country Stat&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;group&#39;</span><span class="p">:</span> <span class="s1">&#39;country&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;series&#39;</span><span class="p">:</span> <span class="p">[(</span><span class="n">aggregate_avg</span><span class="p">,</span> <span class="s1">&#39;unemployed_perc&#39;</span><span class="p">),</span>
+               <span class="p">(</span><span class="n">aggregate_avg</span><span class="p">,</span> <span class="s1">&#39;population&#39;</span><span class="p">),</span>
+               <span class="p">(</span><span class="n">aggregate_avg</span><span class="p">,</span> <span class="s1">&#39;college_perc&#39;</span><span class="p">)</span>
               <span class="p">]</span>
     <span class="p">}</span>
 <span class="p">]</span>
@@ -2319,11 +2319,11 @@ to apply the aggregation</td>
 <p>This class is responsible for displaying a Google chart with
 direct model values. Chart widget uses json.
 No group by is processed, example:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="k">class</span> <span class="nc">StatsChartView</span><span class="p">(</span><span class="n">DirectChartView</span><span class="p">):</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">StatsChartView</span><span class="p">(</span><span class="n">DirectChartView</span><span class="p">):</span>
     <span class="n">datamodel</span> <span class="o">=</span> <span class="n">SQLAInterface</span><span class="p">(</span><span class="n">Stats</span><span class="p">)</span>
-    <span class="n">chart_title</span> <span class="o">=</span> <span class="n">lazy_gettext</span><span class="p">(</span><span class="s">&#39;Statistics&#39;</span><span class="p">)</span>
-    <span class="n">direct_columns</span> <span class="o">=</span> <span class="p">{</span><span class="s">&#39;Some Stats&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s">&#39;X_col_1&#39;</span><span class="p">,</span> <span class="s">&#39;stat_col_1&#39;</span><span class="p">,</span> <span class="s">&#39;stat_col_2&#39;</span><span class="p">),</span>
-                      <span class="s">&#39;Other Stats&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s">&#39;X_col2&#39;</span><span class="p">,</span> <span class="s">&#39;stat_col_3&#39;</span><span class="p">)}</span>
+    <span class="n">chart_title</span> <span class="o">=</span> <span class="n">lazy_gettext</span><span class="p">(</span><span class="s1">&#39;Statistics&#39;</span><span class="p">)</span>
+    <span class="n">direct_columns</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;Some Stats&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;X_col_1&#39;</span><span class="p">,</span> <span class="s1">&#39;stat_col_1&#39;</span><span class="p">,</span> <span class="s1">&#39;stat_col_2&#39;</span><span class="p">),</span>
+                      <span class="s1">&#39;Other Stats&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;X_col2&#39;</span><span class="p">,</span> <span class="s1">&#39;stat_col_3&#39;</span><span class="p">)}</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2404,8 +2404,8 @@ with the framework.</p>
 <p>Use GenericSession much like SQLAlchemy&#8217;s Session Class.
 Extend GenericSession to implement specific engine features.</p>
 <p>Define your models like:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="k">class</span> <span class="nc">MyGenericModel</span><span class="p">(</span><span class="n">GenericModel</span><span class="p">):</span>
-    <span class="nb">id</span> <span class="o">=</span> <span class="n">GenericColumn</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">primary_key</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+<div class="highlight-default"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">MyGenericModel</span><span class="p">(</span><span class="n">GenericModel</span><span class="p">):</span>
+    <span class="nb">id</span> <span class="o">=</span> <span class="n">GenericColumn</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">primary_key</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">age</span> <span class="o">=</span> <span class="n">GenericColumn</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
     <span class="n">name</span> <span class="o">=</span> <span class="n">GenericColumn</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
 </pre></div>
@@ -2470,7 +2470,7 @@ Override it for efficiency.</p>
     </p>
     <p>
         &copy; Copyright 2013, Daniel Vaz Gaspar.<br/>
-      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.3.1.<br/>
+      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.4.1.<br/>
     </p>
   </div>
 </footer>
